@@ -146,3 +146,13 @@ test("tegen een echte OpenAnonymiser", { skip: !process.env.OPENANONYMISER_TEST_
   for (const v of ["naam:De Vries", "naam:Sanne de Boer", "bsn:111222333", "adres:Kruisweg 12, 2011 LB Haarlem", "telefoon:06-12345678"]) assert.ok(gevonden.includes(v), `${v} niet in ${gevonden}`);
   assert.ok(!gevonden.some((g) => g.startsWith("kvk-nummer")), String(gevonden));
 });
+
+test("toepassen met een eigen label (Woo: plaatshouder met grond); html in een label telt niet", () => {
+  const html = "<p>Brief aan Jan Jansen, BSN 111222333.</p>";
+  const t = "Brief aan Jan Jansen, BSN 111222333.";
+  const naam = { begin: t.indexOf("Jan"), eind: t.indexOf("Jan") + 10, soort: "naam", label: "[PERSOON 1 · 5.1.2.e]" };
+  const bsn = { begin: t.indexOf("111"), eind: t.indexOf("111") + 9, soort: "bsn", label: "<b>x</b>" };
+  const r = pasToe(html, [naam, bsn]);
+  assert.equal(r.html, "<p>Brief aan [PERSOON 1 · 5.1.2.e], BSN [BSN].</p>");
+  assert.deepEqual(r.overzicht, { naam: 1, bsn: 1 });
+});

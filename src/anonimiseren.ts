@@ -240,6 +240,8 @@ interface Ruw {
   soort: PiiSoort;
   begin: number;
   eind: number;
+  /** Alleen bij toepassen: een eigen label (EIGEN_LABEL). */
+  label?: string;
   score: number;
   bron: Treffer["bron"];
 }
@@ -404,7 +406,10 @@ export async function analyseer(html: string, motor: Motor): Promise<Anonimiseer
  * dus de posities kloppen; een treffer die over meer tekststukken loopt
  * (een naam half vet) krijgt het label in het eerste stuk, de rest valt weg.
  */
-export function pasToe(html: string, treffers: { begin: number; eind: number; soort: PiiSoort }[]): { html: string; overzicht: Partial<Record<PiiSoort, number>> } {
+/** Een eigen label (Woo: plaatshouder met weigeringsgrond, "[PERSOON 1 · 5.1.2.e]"); geen html. */
+export const EIGEN_LABEL = /^\[[^\[\]<>&]{1,60}\]$/;
+
+export function pasToe(html: string, treffers: { begin: number; eind: number; soort: PiiSoort; label?: string }[]): { html: string; overzicht: Partial<Record<PiiSoort, number>> } {
   const kaart = lees(html);
   const geldig = schoon(
     kaart.tekst,
@@ -421,7 +426,8 @@ export function pasToe(html: string, treffers: { begin: number; eind: number; so
       const van = Math.max(t.begin, s.begin) - s.begin;
       const tot = Math.min(t.eind, eind) - s.begin;
       const eerste = t.begin >= s.begin;
-      s.knoop.value = s.knoop.value.slice(0, van) + (eerste && label ? LABEL[t.soort] : "") + s.knoop.value.slice(tot);
+      const tekst = t.label && EIGEN_LABEL.test(t.label) ? t.label : LABEL[t.soort];
+      s.knoop.value = s.knoop.value.slice(0, van) + (eerste && label ? tekst : "") + s.knoop.value.slice(tot);
       if (eerste) label = false;
     }
   }

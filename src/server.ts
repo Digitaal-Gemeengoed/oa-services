@@ -20,7 +20,7 @@ import {
   type ToepassenVraag,
 } from "@digitaalgemeengoed/oa-contract";
 import { beoordeelHtml, GECONTROLEERD } from "./toegankelijkheid.js";
-import { analyseer, LABEL, MotorNietBeschikbaar, pasToe, type Motor } from "./anonimiseren.js";
+import { analyseer, EIGEN_LABEL, LABEL, MotorNietBeschikbaar, pasToe, type Motor } from "./anonimiseren.js";
 import { voegSamen, type BestandsControle } from "./wcag.js";
 
 /** Hetzelfde schema als de inhoud, zonder $id (één schema mag maar één keer met dat $id voorkomen). */
@@ -112,7 +112,7 @@ export function bouwServer(opties: { dienstsleutel: string; log?: boolean; anoni
               items: {
                 type: "object",
                 required: ["begin", "eind", "soort"],
-                properties: { begin: { type: "integer", minimum: 0 }, eind: { type: "integer", minimum: 0 }, soort: { enum: Object.keys(LABEL) } },
+                properties: { begin: { type: "integer", minimum: 0 }, eind: { type: "integer", minimum: 0 }, soort: { enum: Object.keys(LABEL) }, label: { type: "string", pattern: EIGEN_LABEL.source } },
               },
             },
           },
