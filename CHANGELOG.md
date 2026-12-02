@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.7.4 — 2026-12-02
+
+- oa-contract 0.17.0 (Woo-verzoeken; voor deze dienst geen wijziging).
+
 ## 0.7.3 — 2026-11-25
 
 - oa-contract 0.16.0.
