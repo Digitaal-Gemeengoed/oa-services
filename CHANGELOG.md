@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.8.1 — 2026-12-02
+
+- oa-contract 0.19.0 (voor deze dienst geen wijziging).
+
 ## 0.8.0 — 2026-12-02
 
 - Anonimiseren toepassen: per treffer mag een eigen label mee (zoals "[PERSOON 1 · 5.1.2.e]", de plaatshouder met de Woo-grond). Geen html in een label; anders het gewone label.
